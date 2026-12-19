@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atmos — Weather Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+  <main class="weather-app">
+
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-icon">☀</span>
+        <span>atmos<span class="brand-dot">.</span></span>
+      </a>
+
+      <form id="searchForm" class="search-box">
+        <span>⌕</span>
+        <input id="cityInput" type="text" placeholder="Search any city..." autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
+
+      <div class="topbar-right">
+        <span class="live-indicator"></span>
+        <span>Live weather</span>
+      </div>
+    </header>
+
+    <section class="dashboard">
+
+      <section class="main-column">
+
+        <div class="hero-card">
+          <div class="hero-overlay"></div>
+
+          <div class="hero-content">
+            <div class="location-line">
+              <span>⌖</span>
+              <span id="location">Search a city</span>
+            </div>
+
+            <p class="hero-date" id="currentDate">Today's weather</p>
+
+            <div class="hero-weather">
+              <div>
+                <h1 id="temperature">--°</h1>
+                <p id="condition">Waiting for weather data</p>
+                <p class="feels-like" id="feelsLike">Feels like --°</p>
+              </div>
+              <div class="weather-symbol" id="weatherIcon">☀</div>
+            </div>
+
+            <div class="hero-bottom">
+              <span id="heroMinMax">H: --° &nbsp; L: --°</span>
+              <span id="sunTime">Local forecast</span>
+            </div>
+          </div>
+        </div>
+
+        <section class="section-block">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">YOUR WEATHER</p>
+              <h2>Today's highlights</h2>
+            </div>
+            <span class="section-note">Current conditions</span>
+          </div>
+
+          <div class="metrics-grid">
+            <article class="metric-card">
+              <span class="metric-icon">◉</span>
+              <p>Humidity</p>
+              <h3 id="humidity">--%</h3>
+            </article>
+
+            <article class="metric-card">
+              <span class="metric-icon">↗</span>
+              <p>Wind speed</p>
+              <h3 id="wind">-- km/h</h3>
+            </article>
+
+            <article class="metric-card">
+              <span class="metric-icon">☀</span>
+              <p>UV index</p>
+              <h3 id="uv">--</h3>
+            </article>
+
+            <article class="metric-card">
+              <span class="metric-icon">◷</span>
+              <p>Sunrise</p>
+              <h3 id="sunrise">--:--</h3>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-block forecast-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">PLAN AHEAD</p>
+              <h2>5-day forecast</h2>
+            </div>
+          </div>
+
+          <div class="forecast-grid" id="forecast">
+            <p class="placeholder">Search a city to see its forecast.</p>
+          </div>
+        </section>
+
+      </section>
+
+      <aside class="side-column">
+
+        <section class="side-card chart-card">
+          <p class="eyebrow">TEMPERATURE TREND</p>
+          <h2>Weather overview</h2>
+          <p class="side-description">Daily temperature range</p>
+          <div class="chart-container">
+            <canvas id="weatherChart"></canvas>
+          </div>
+        </section>
+
+        <section class="side-card">
+          <p class="eyebrow">WEATHER INSIGHT</p>
+          <h2>Stay prepared</h2>
+          <p id="weatherTip" class="weather-tip">
+            Search for a city to get weather advice.
+          </p>
+        </section>
+
+        <section class="side-card">
+          <p class="eyebrow">YOUR LAST SEARCH</p>
+          <h2 id="lastCity">No recent searches</h2>
+          <p class="side-description">Your previous location is saved here.</p>
+        </section>
+
+      </aside>
+    </section>
+
+    <p id="status" class="status-message" role="status" aria-live="polite">
+      Search for a city to get started.
+    </p>
+
+    <footer>
+      <span>Atmos — A little closer to the sky.</span>
+      <span>Weather data by Open-Meteo</span>
+    </footer>
+
+  </main>
+</body>
+</html>
